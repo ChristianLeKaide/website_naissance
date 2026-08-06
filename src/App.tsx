@@ -2,7 +2,9 @@ import React from 'react'
 
 function App() {
   return (
-    <main>Gestion de naissances</main>
+    <main className="container mx-auto p-4">
+      Gestion de naissances
+    </main>
   )
 }
 
