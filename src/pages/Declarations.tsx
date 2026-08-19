@@ -1,8 +1,7 @@
-import React from 'react'
 
 function Declarations() {
   return (
-    <div className="container mx-auto p-2 border border-blue-300 rounded-lg shadow-md">
+    <div className=" p-2 border border-gray-400 shadow-md">
         Declarations
     </div>
   )
