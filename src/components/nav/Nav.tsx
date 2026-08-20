@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from "react-router";
-import { NAV_LINKS } from '../../utils/data';
+import { NAV_LINKS } from '../../utils';
 
 function Nav() {
   return (
