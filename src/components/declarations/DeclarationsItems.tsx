@@ -4,12 +4,13 @@ import DeclaratioItem from "./DeclaratioItem";
 import { BiSort } from "react-icons/bi";
 
 function DeclarationsItems(props: any) {
-        const { declarations, sortByStatus } = props;
+        const { declarations, sortByStatus, sortByDate } = props;
   return (
     <>
         <article className="grid grid-cols-12 items-center">
             <span className={`p-1`}>N° declaration</span>
-            <span className={`p-1`}>Date Declaration</span>
+            <button type="button" onClick={() => sortByDate()}
+            className={`p-1 text-center flex justify-between`}>Date Declaration <BiSort /></button>
             <span className={`p-1 col-span-2`}> Nom enfant</span>
             <span className={`p-1`}>Date Naissance</span>
             <span className={`p-1`}>Lieu de Naissance</span>

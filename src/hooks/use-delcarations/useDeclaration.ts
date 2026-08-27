@@ -5,7 +5,7 @@ import { search } from "../../services";
 
 function useDeclaration() {
     const [statusOrder, setStatusOrder] = useState<"asc" | "desc">("asc");
-
+    const [dateOrder, setDateOrder] = useState<"asc" | "desc">("asc");
     const [declarations, setDeclarations] = useState<Declaration[]>([]);
 
     const sortByStatus = () => {
@@ -28,6 +28,19 @@ function useDeclaration() {
         setDeclarations([...sortedDeclarations]);
     }
 
+    const sortByDate = () => {
+        const sortedDeclarations = [...declarations].sort((a, b) => {
+
+            if (dateOrder === "asc") {
+                setDateOrder("desc");
+                return a.declarationDate.localeCompare(b.declarationDate);
+            }
+            setDateOrder("asc");
+            return b.declarationDate.localeCompare(a.declarationDate);
+        });
+        setDeclarations([...sortedDeclarations]);
+    }
+
     /*
     récupère les déclarations depuis le serveur en utilisant la fonction search
     et met à jour l'état des déclarations avec les données récupérées.
@@ -43,6 +56,6 @@ function useDeclaration() {
     useEffect(() => {
         getDeclarations();
     }, []);
-    return { declarations, sortByStatus };
+    return { declarations, sortByStatus, sortByDate };
 }
 export { useDeclaration };
