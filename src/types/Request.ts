@@ -1,5 +1,5 @@
 import type {Company} from "./Company";
-import type {Profile} from "./profile";
+import type {Profile} from "./Profile";
 
 export type Request = {
     _id: string;
