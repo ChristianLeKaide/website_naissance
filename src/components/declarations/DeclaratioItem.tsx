@@ -26,8 +26,8 @@ function DeclaratioItem({declaration, index}: {declaration: any, index: number})
                     <span className={`uppercase`}>{declaration.mother.lastName}</span>
                 </span>
                 <StatusBadge status={declaration.status} />
-                <ActionButton classes="p-1 flex flex-col" action={() => {}}>
-                    <span>Action</span>
+                <ActionButton classes={`flex flex-col`} id={declaration._id} >
+            
                 </ActionButton>
 
             </article> 

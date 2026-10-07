@@ -1,57 +1,39 @@
-import { useEffect, useRef, useState } from "react";
-import type { Declaration } from "../../types/Declaration";
+import { useEffect, useReducer, useRef } from "react";
 import { search } from "../../services";
+import { applicationReducer, initialState } from "../../context/ApplicationReducer";
 
 
 function useDeclaration() {
-     const filterRef = useRef<any>(null);
-    const [statusOrder, setStatusOrder] = useState<"asc" | "desc">("asc");
-    const [dateOrder, setDateOrder] = useState<"asc" | "desc">("asc");
-    const [declarations, setDeclarations] = useState<Declaration[]>([]);
+    const filterRef = useRef<any>(null);
+    const [state, dispatch] = useReducer(applicationReducer, initialState);
+    const { declarations } = state;
+
+    const updateDeclarationStatus = (data: { id: string, status: string }) => {
+        dispatch({ type: "UPDATE_DECLARATION_STATUS", payload: data });
+    };
 
     const sortByStatus = () => {
         /*
-        trie les déclarations par statut en fonction de l'ordre actuel (ascendant ou descendant)
-        et met à jour l'état des déclarations triées et l'ordre de tri pour le prochain clic.
-        fonctionne en utilisant la méthode localeCompare pour comparer les statuts des déclarations.
-        faiut attention à ne pas modifier directement l'état des déclarations, mais plutôt à créer une
-        copie triée de celui-ci pour éviter les effets secondaires indésirables.
+        trie les déclarations par statut en fonction de l'ordre actuel (ascendant ou descendant).
+        le reducer s'occupe de déterminer le nouvel ordre et de retourner une copie triée.
         */
-        const sortedDeclarations = [...declarations].sort((a, b) => {
-
-            if (statusOrder === "asc") {
-                setStatusOrder("desc");
-                return a.status.localeCompare(b.status);
-            }
-            setStatusOrder("asc");
-            return b.status.localeCompare(a.status);
-        });
-        setDeclarations([...sortedDeclarations]);
+        dispatch({ type: "SORT_BY_STATUS" });
     }
 
     const sortByDate = () => {
-        const sortedDeclarations = [...declarations].sort((a, b) => {
-
-            if (dateOrder === "asc") {
-                setDateOrder("desc");
-                return a.declarationDate.localeCompare(b.declarationDate);
-            }
-            setDateOrder("asc");
-            return b.declarationDate.localeCompare(a.declarationDate);
-        });
-        setDeclarations([...sortedDeclarations]);
+        dispatch({ type: "SORT_BY_DATE" });
     }
-    
+
     /*
     récupère les déclarations depuis le serveur en utilisant la fonction search
     et met à jour l'état des déclarations avec les données récupérées.
     */
     const getDeclarations = async () => {
         const data = await search("declarations");
-        setDeclarations(data);
+        dispatch({ type: "SET_DECLARATIONS", payload: data });
     }
 
-    
+
     const filterDeclarations = () => {
         /*
         filtre les déclarations en fonction de la valeur saisie dans le champ de recherche.
@@ -60,12 +42,12 @@ function useDeclaration() {
         if (searchTerm === "") {
             getDeclarations();
         } else {
-        const filteredDeclarations = declarations.filter((declaration) => {
-        const childName = `${declaration.child?.firstName} ${declaration.child?.lastName}`.toLowerCase();
-        return childName.includes(searchTerm);
-    });
+            const filteredDeclarations = declarations.filter((declaration) => {
+                const childName = `${declaration.child?.firstName} ${declaration.child?.lastName}`.toLowerCase();
+                return childName.includes(searchTerm);
+            });
 
-            setDeclarations([...filteredDeclarations]);
+            dispatch({ type: "SET_DECLARATIONS", payload: filteredDeclarations });
         }
     }
     /*
@@ -74,6 +56,6 @@ function useDeclaration() {
     useEffect(() => {
         getDeclarations();
     }, []);
-    return { declarations, sortByStatus, sortByDate, filterRef, filterDeclarations };
+    return { declarations, sortByStatus, sortByDate, filterRef, filterDeclarations, updateDeclarationStatus };
 }
 export { useDeclaration };

@@ -2,9 +2,10 @@
 import type { Declaration } from "../../types/Declaration";
 import DeclaratioItem from "./DeclaratioItem";
 import { BiSort } from "react-icons/bi";
+import { useApplicationContext } from "../../context/ApplicationContextProvider";
 
-function DeclarationsItems(props: any) {
-        const { declarations, sortByStatus, sortByDate } = props;
+function DeclarationsItems() {
+        const { declarations, sortByStatus, sortByDate } = useApplicationContext();
   return (
     <>
         <article className="grid grid-cols-12 items-center">
@@ -22,7 +23,7 @@ function DeclarationsItems(props: any) {
         </article>        
         
         {declarations.map((declaration : Declaration, index : number) => (
-            <DeclaratioItem declaration={declaration} index={index} />
+            <DeclaratioItem key={declaration._id} declaration={declaration} index={index} />
         ))}
     </>
   )

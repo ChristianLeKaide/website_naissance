@@ -1,11 +1,11 @@
 
-import { useDeclaration } from "../hooks/use-delcarations/useDeclaration";
+import { useApplicationContext } from "../context/ApplicationContextProvider";
 import DeclarationsItems from "../components/declarations/DeclarationsItems";
 import { Link } from "react-router";
 
 function Declarations() {
 
-  const { declarations, sortByStatus, sortByDate, filterRef, filterDeclarations } = useDeclaration();
+  const { filterRef, filterDeclarations } = useApplicationContext();
 
   return (
     <>
@@ -26,10 +26,7 @@ function Declarations() {
       </div>
 
       <div className=" bg-white shadow-md rounded-md">
-        <DeclarationsItems 
-        declarations={declarations}
-        sortByStatus={sortByStatus} 
-        sortByDate={sortByDate} />
+        <DeclarationsItems />
       </div>
     </>
   

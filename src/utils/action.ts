@@ -28,4 +28,6 @@ const getStatusLabel = (status: string) => {
   }
 };
 
-export { getStatusColor, getStatusLabel };
+const STATUS = ["DRAFT", "SUBMITTED", "VALIDATED", "REJECTED"];
+
+export { getStatusColor, getStatusLabel, STATUS };
