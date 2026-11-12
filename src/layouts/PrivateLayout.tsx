@@ -2,10 +2,12 @@
 import { Outlet } from "react-router";
 import Nav from "../components/nav/Nav";
 import ApplicationContextProvider from "../context/ApplicationContextProvider";
+import RequestContextProvider from "../context/RequestContextProvider";
 
 function PrivateLayout() {
   return (
     <ApplicationContextProvider>
+    <RequestContextProvider>
       <section className="min-h-screen">
           <Nav />
           <main className="wrapper ml-60 mr-4">
@@ -17,6 +19,7 @@ function PrivateLayout() {
           </main>
 
       </section>
+    </RequestContextProvider>
     </ApplicationContextProvider>
   )
 }

@@ -1,18 +1,14 @@
-import { useRef } from 'react'
 import PageFilter from '../../components/shared/PageFilter'
+import RequestsItems from '../../components/requests/RequestsItems'
+import { useRequestContext } from '../../context/RequestContextProvider'
 
 function Request() {
-  const filterRef = useRef<HTMLInputElement>(null);
-
-  const filterRequests = () => {
-    // TODO : brancher sur un futur useRequest()/Context des demandes,
-    // sur le même modèle que useDeclaration().
-  };
+  const { filterRef, filterRequests } = useRequestContext();
 
   return (
     <>
         <PageFilter
-          placeholder="Rechercher une demande..."
+          placeholder="Rechercher par nom, prénom"
           btnText="Nouvelle demande"
           btnLink="/private/requests/new"
           filterRef={filterRef}
@@ -20,8 +16,8 @@ function Request() {
         />
 
         <div className=" bg-white shadow-md rounded-md">
-          {/* TODO : <RequestsItems /> une fois les données des demandes branchées */}
-      </div>
+          <RequestsItems />
+        </div>
     </>
   )
 }
