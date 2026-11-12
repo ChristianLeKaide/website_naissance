@@ -6,7 +6,7 @@ type Props = {
     classes: string,
     children?: React.ReactElement,
 }
-function ActionButton({id, classes, children }: Props) {
+function ActionButton({id, classes }: Props) {
   const { updateDeclarationStatus } = useApplicationContext();
 
   return (

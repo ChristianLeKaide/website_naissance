@@ -1,4 +1,3 @@
-import React from 'react'
 import { Link } from "react-router";
 import { NAV_LINKS } from '../../utils';
 
@@ -17,7 +16,7 @@ function Nav() {
           </li>
         ))}
       </ul>
-      <button type="button" onClick={() => console.log("Button clicked!")} className="bg-red-500 text-white p-2 rounded-md hover:bg-red-600">
+      <button type="button" onClick={() => console.log("Button clicked!")} className="bg-red-500 text-white p-2 mb-3 rounded-md hover:bg-red-600">
         Deconnexion
       </button>
     </div>

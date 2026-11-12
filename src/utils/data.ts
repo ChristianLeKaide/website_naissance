@@ -4,7 +4,7 @@ const NAV_LINKS = [
     name: "Déclarations",
  },
  {
-    to: "/private/request",
+    to: "/private/requests",
     name: "Les demandes",
  },
  {

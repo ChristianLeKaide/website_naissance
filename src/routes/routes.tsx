@@ -6,6 +6,8 @@ import ErrorPage from "../ErrorPage.tsx";
 import Home from "../pages/Home.tsx";
 import PrivateLayout from "../layouts/PrivateLayout.tsx"
 import DeclarationEdit from "../pages/DeclarationEdit.tsx";
+import RequestEdit from "../pages/requests/RequestEdit.tsx";
+import Request from "../pages/requests/Request.tsx";
 
 
 const router = createBrowserRouter([
@@ -22,11 +24,22 @@ const router = createBrowserRouter([
         path: "private",
         element: <PrivateLayout />,
         children: [
-          { path: "declarations", 
+          { 
+            index: true,
+            element: <Declarations />
+          },
+          {
+            path: "declarations", 
             element: <Declarations />
           },
           { path: "declarations/new", 
             element: <DeclarationEdit />
+          },
+          { path: "requests", 
+            element: <Request />
+          },
+          { path: "requests/new", 
+            element: <RequestEdit />
           }
         ],
       },

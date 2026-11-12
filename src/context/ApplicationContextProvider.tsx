@@ -1,5 +1,5 @@
 import React, { useContext } from 'react'
-import { useDeclaration } from '../hooks/use-delcarations/useDeclaration'
+import { useDeclaration } from '../hooks/use-declarations/useDeclaration'
 
 type Props = {
   children?: React.ReactNode;
