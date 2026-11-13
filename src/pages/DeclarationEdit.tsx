@@ -78,7 +78,7 @@ function DeclarationEdit() {
 
                 <label htmlFor="child-gender">Sexe</label>
                 <select id="child-gender" {...register("child.gender")}>
-                    <option value="male">Selectionner</option>
+                    <option value="">Selectionner</option>
                     <option value="male">Masculin</option>
                     <option value="female">Féminin</option>
                 </select>
