@@ -14,6 +14,7 @@ export const initialRequestState: RequestState = {
 
 export type RequestAction =
     | { type: "SET_REQUESTS"; payload: Request[] }
+    | { type: "ADD_REQUEST"; payload: Request }
     | { type: "SET_SEARCH_TERM"; payload: string }
     | { type: "SORT_BY_DATE" };
 
@@ -22,6 +23,12 @@ export function requestReducer(state: RequestState, action: RequestAction): Requ
 
         case "SET_REQUESTS":
             return { ...state, requests: action.payload };
+
+        /*
+        ajoute la nouvelle demande en tête de liste, sans recharger toutes les demandes depuis le serveur.
+        */
+        case "ADD_REQUEST":
+            return { ...state, requests: [action.payload, ...state.requests] };
 
         /*
         on ne modifie PAS la liste "requests" ici : on mémorise seulement le texte recherché.

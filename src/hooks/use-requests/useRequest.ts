@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef } from "react";
-import { search } from "../../services";
+import { search, save } from "../../services";
 import { requestReducer, initialRequestState } from "../../context/RequestReducer";
+import type { Request } from "../../types/Request";
 
 
 function useRequest() {
@@ -14,6 +15,18 @@ function useRequest() {
     const getRequests = async () => {
         const data = await search("requests");
         dispatch({ type: "SET_REQUESTS", payload: data });
+    }
+
+    /*
+    enregistre une nouvelle demande sur le serveur, puis l'ajoute à l'état
+    pour qu'elle apparaisse directement dans la liste. retourne true si tout s'est bien passé.
+    */
+    const createRequest = async (request: Request) => {
+        const { ok, data } = await save("requests", request);
+        if (ok) {
+            dispatch({ type: "ADD_REQUEST", payload: data });
+        }
+        return ok;
     }
 
     const sortByDate = () => {
@@ -42,6 +55,6 @@ function useRequest() {
         getRequests();
     }, []);
 
-    return { requests, sortByDate, filterRef, filterRequests };
+    return { requests, sortByDate, filterRef, filterRequests, createRequest };
 }
 export { useRequest };
