@@ -3,12 +3,14 @@ import type { Request } from "../types/Request";
 export type RequestState = {
     requests: Request[];
     searchTerm: string;
+    statusOrder: "asc" | "desc";
     dateOrder: "asc" | "desc";
 };
 
 export const initialRequestState: RequestState = {
     requests: [],
     searchTerm: "",
+    statusOrder: "asc",
     dateOrder: "asc",
 };
 
@@ -16,6 +18,7 @@ export type RequestAction =
     | { type: "SET_REQUESTS"; payload: Request[] }
     | { type: "ADD_REQUEST"; payload: Request }
     | { type: "SET_SEARCH_TERM"; payload: string }
+    | { type: "SORT_BY_STATUS" }
     | { type: "SORT_BY_DATE" };
 
 export function requestReducer(state: RequestState, action: RequestAction): RequestState {
@@ -36,6 +39,19 @@ export function requestReducer(state: RequestState, action: RequestAction): Requ
         */
         case "SET_SEARCH_TERM":
             return { ...state, searchTerm: action.payload };
+
+        case "SORT_BY_STATUS": {
+            const sorted = [...state.requests].sort((a, b) =>
+                state.statusOrder === "asc"
+                    ? a.status.localeCompare(b.status)
+                    : b.status.localeCompare(a.status)
+            );
+            return {
+                ...state,
+                requests: sorted,
+                statusOrder: state.statusOrder === "asc" ? "desc" : "asc",
+            };
+        }
 
         case "SORT_BY_DATE": {
             const sorted = [...state.requests].sort((a, b) =>

@@ -29,6 +29,10 @@ function useRequest() {
         return ok;
     }
 
+    const sortByStatus = () => {
+        dispatch({ type: "SORT_BY_STATUS" });
+    }
+
     const sortByDate = () => {
         dispatch({ type: "SORT_BY_DATE" });
     }
@@ -55,6 +59,6 @@ function useRequest() {
         getRequests();
     }, []);
 
-    return { requests, sortByDate, filterRef, filterRequests, createRequest };
+    return { requests, sortByStatus, sortByDate, filterRef, filterRequests, createRequest };
 }
 export { useRequest };
