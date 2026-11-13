@@ -2,18 +2,21 @@ import type { Declaration } from "../types/Declaration";
 
 export type ApplicationState = {
     declarations: Declaration[];
+    searchTerm: string;
     statusOrder: "asc" | "desc";
     dateOrder: "asc" | "desc";
 };
 
 export const initialState: ApplicationState = {
     declarations: [],
+    searchTerm: "",
     statusOrder: "asc",
     dateOrder: "asc",
 };
 
 export type ApplicationAction =
     | { type: "SET_DECLARATIONS"; payload: Declaration[] }
+    | { type: "SET_SEARCH_TERM"; payload: string }
     | { type: "UPDATE_DECLARATION_STATUS"; payload: { id: string; status: string } }
     | { type: "SORT_BY_STATUS" }
     | { type: "SORT_BY_DATE" };
@@ -23,6 +26,13 @@ export function applicationReducer(state: ApplicationState, action: ApplicationA
 
         case "SET_DECLARATIONS":
             return { ...state, declarations: action.payload };
+
+        /*
+        on mémorise seulement le texte recherché : la liste complète des déclarations reste intacte,
+        c'est le hook qui calcule la liste filtrée à l'affichage.
+        */
+        case "SET_SEARCH_TERM":
+            return { ...state, searchTerm: action.payload };
 
         case "UPDATE_DECLARATION_STATUS":
             return {

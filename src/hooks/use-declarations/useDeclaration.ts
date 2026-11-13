@@ -4,9 +4,9 @@ import { applicationReducer, initialState } from "../../context/ApplicationReduc
 
 
 function useDeclaration() {
-    const filterRef = useRef<any>(null);
+    const filterRef = useRef<HTMLInputElement>(null);
     const [state, dispatch] = useReducer(applicationReducer, initialState);
-    const { declarations } = state;
+    const { searchTerm } = state;
 
     const updateDeclarationStatus = (data: { id: string, status: string }) => {
         dispatch({ type: "UPDATE_DECLARATION_STATUS", payload: data });
@@ -36,20 +36,20 @@ function useDeclaration() {
 
     const filterDeclarations = () => {
         /*
-        filtre les déclarations en fonction de la valeur saisie dans le champ de recherche.
+        appelée à chaque frappe dans le champ de recherche : on enregistre juste le texte saisi.
         */
-        const searchTerm = filterRef.current?.value.toLowerCase() || "";
-        if (searchTerm === "") {
-            getDeclarations();
-        } else {
-            const filteredDeclarations = declarations.filter((declaration) => {
-                const childName = `${declaration.child?.firstName} ${declaration.child?.lastName}`.toLowerCase();
-                return childName.includes(searchTerm);
-            });
-
-            dispatch({ type: "SET_DECLARATIONS", payload: filteredDeclarations });
-        }
+        const value = filterRef.current?.value.toLowerCase() || "";
+        dispatch({ type: "SET_SEARCH_TERM", payload: value });
     }
+
+    /*
+    liste "dérivée" : recalculée à chaque rendu à partir de la liste complète + du texte recherché.
+    effacer une lettre élargit donc bien les résultats, sans refaire d'appel au serveur.
+    */
+    const declarations = state.declarations.filter((declaration) => {
+        const childName = `${declaration.child?.firstName} ${declaration.child?.lastName}`.toLowerCase();
+        return childName.includes(searchTerm);
+    });
     /*
     utilise l'effet useEffect pour appeler la fonction getDeclarations une seule fois lors du montage du composant.
     */
