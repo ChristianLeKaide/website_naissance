@@ -8,6 +8,8 @@ import PrivateLayout from "../layouts/PrivateLayout.tsx"
 import DeclarationEdit from "../pages/DeclarationEdit.tsx";
 import RequestEdit from "../pages/requests/RequestEdit.tsx";
 import Request from "../pages/requests/Request.tsx";
+import Login from "../pages/Login.tsx";
+import RequireAuth from "../components/auth/RequireAuth.tsx";
 
 
 const router = createBrowserRouter([
@@ -20,9 +22,17 @@ const router = createBrowserRouter([
         index: true,
         element: <Home />,
       },
-      { 
+      {
+        path: "login",
+        element: <Login />,
+      },
+      {
         path: "private",
-        element: <PrivateLayout />,
+        element: (
+          <RequireAuth>
+            <PrivateLayout />
+          </RequireAuth>
+        ),
         children: [
           { 
             index: true,
